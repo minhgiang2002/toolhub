@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: toolhub_php
+    volumes:
+      - .:/var/www/html
+    networks:
+      - toolhub_net
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:latest
+    container_name: toolhub_nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - toolhub_net
+
+  db:
+    image: mysql:8
+    container_name: toolhub_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: toolhub
+    ports:
+      - "3307:3306"
+    networks:
+      - toolhub_net
+
+networks:
+  toolhub_net:

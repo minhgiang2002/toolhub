@@ -1,0 +1,41 @@
+Dự án mà tôi đang làm có tên là TOOLHUB và có cấu trúc cố định như sau:
+
+TOOLHUB/
+ ├── app/
+ ├── bootstrap/
+ ├── config/
+ ├── database/
+ ├── public/
+ │    └── dist/          → nơi build Vue SPA
+ ├── resources/
+ ├── routes/
+ ├── storage/
+ ├── vendor/
+ │
+ ├── frontend/            → Vue 3 project
+ │    ├── src/
+ │    ├── index.html
+ │    └── vite.config.js
+ │
+ ├── docker/              → cấu hình Docker
+ │    └── nginx/default.conf
+ │
+ ├── Dockerfile           → PHP 8.2 FPM chạy Laravel
+ ├── docker-compose.yml   → Nginx + PHP + MySQL
+ ├── composer.json
+ ├── package.json
+ ├── README.md
+ └── .env
+
+Nguyên tắc dự án:
+- Laravel chạy backend và serve SPA từ public/dist
+- Vue được build bằng Vite và output vào public/dist
+- Docker sử dụng PHP-FPM, Nginx và MySQL
+- Tất cả nằm chung 1 cấp (monorepo), không tách backend/frontend riêng
+- Nginx route toàn bộ request về Laravel (SPA mode)
+- Khi tôi hỏi về cách chạy, build, deploy, sửa lỗi… hãy trả lời dựa trên cấu trúc này.
+- Khi tôi hỏi về file nào, thư mục nào, luôn tham chiếu đúng vị trí trong cấu trúc trên.
+- Khi tôi hỏi cách triển khai, CI/CD, Docker, build Vue, artisan commands — hãy trả lời theo mô hình này.
+
+Luôn ghi nhớ TOOLHUB là:
+Laravel 10 + Vue 3 SPA + Docker + One-level structure.

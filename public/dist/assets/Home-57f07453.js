@@ -1,0 +1,1 @@
+import{_ as o,c as t,a as s,o as n}from"./index-22849f8c.js";const r={},a={style:{padding:"40px"}};function c(_,e){return n(),t("div",a,[...e[0]||(e[0]=[s("h1",null,"Home ROUTE OK",-1)])])}const l=o(r,[["render",c]]);export{l as default};

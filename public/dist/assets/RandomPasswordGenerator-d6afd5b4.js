@@ -1,0 +1,1 @@
+import{_ as o,c as r,a as s,o as a}from"./index-22849f8c.js";const n={},t={style:{padding:"40px"}};function d(c,e){return a(),r("div",t,[...e[0]||(e[0]=[s("h1",null,"RandomPasswordGenerator ROUTE OK",-1)])])}const l=o(n,[["render",d]]);export{l as default};
